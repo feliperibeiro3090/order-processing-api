@@ -40,4 +40,10 @@ public class OrderController {
     public List<OrderResponse> list() {
         return orderService.list().stream().map(OrderResponse::from).toList();
     }
+
+    @PostMapping("/orders/{id}/retry")
+    public String retryOrder(@PathVariable("id") UUID id) {
+        orderService.retryPricing(id);
+        return "redirect:/";
+    }
 }

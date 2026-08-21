@@ -126,6 +126,7 @@
                     <th scope="col">Unit price</th>
                     <th scope="col">Total</th>
                     <th scope="col">Created</th>
+                    <th scope="col">Action</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -148,6 +149,14 @@
                         <span class="not-available" th:unless="${order.totalPrice != null}">—</span>
                     </td>
                     <td><time th:datetime="${order.createdAt}" th:text="${order.createdAt}">2026-08-14T10:00:00Z</time></td>
+                    <td>
+                        <form th:if="${order.status.name() == 'PENDING_PRICING' or order.status.name() == 'PRICING_FAILED'}"
+                              th:action="@{/ui/orders/{id}/retry(id=${order.id})}"
+                              method="post">
+                            <button class="button button-secondary" type="submit">Retry</button>
+                        </form>
+                        <span th:if="${order.status.name() == 'CONFIRMED'}">—</span>
+                    </td>
                 </tr>
                 </tbody>
             </table>
