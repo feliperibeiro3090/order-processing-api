@@ -152,7 +152,8 @@
                     <td>
                         <form th:if="${order.status.name() == 'PENDING_PRICING' or order.status.name() == 'PRICING_FAILED'}"
                               th:action="@{/ui/orders/{id}/retry(id=${order.id})}"
-                              method="post">
+                              method="post"
+                              onsubmit="handleRetry(event, this)">
                             <button class="button button-secondary" type="submit">Retry</button>
                         </form>
                         <span th:if="${order.status.name() == 'CONFIRMED'}">—</span>
@@ -163,5 +164,47 @@
         </div>
     </section>
 </main>
+
+<script>
+    async function handleRetry(event, form) {
+        event.preventDefault();
+        const button = form.querySelector('button');
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = 'Retrying...';
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+
+            if (response.ok) {
+                const htmlText = await response.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, 'text/html');
+
+                const newSummary = doc.querySelector('.summary');
+                const currentSummary = document.querySelector('.summary');
+                if (newSummary && currentSummary) {
+                    currentSummary.innerHTML = newSummary.innerHTML;
+                }
+
+                const newOrdersPanel = doc.querySelector('.orders-panel');
+                const currentOrdersPanel = document.querySelector('.orders-panel');
+                if (newOrdersPanel && currentOrdersPanel) {
+                    currentOrdersPanel.innerHTML = newOrdersPanel.innerHTML;
+                }
+            } else {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        } catch (err) {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    }
+</script>
 </body>
 </html>
