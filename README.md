@@ -10,8 +10,7 @@ Solution developed for the technical assessment, expanding the Order Service to 
 
 ## 📹 Video Presentation
 
-* **Video Link:** `[COLE_SEU_LINK_AQUI]`
-
+https://youtu.be/3QfZkeWmicQ
 ---
 
 ## 🛠️ Architecture & State Lifecycle
