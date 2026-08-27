@@ -1,9 +1,3 @@
-Boa! Parabéns por ter finalizado a gravação.
-
-Aqui está a estrutura completa para o seu **`README.md`**. Ela cobre todos os pontos exigidos pelo edital, documenta suas decisões técnicas, inclui o comando exato do Docker e deixa o espaço pronto para o link do vídeo.
-
----
-
 # International Order Service
 
 Solution developed for the technical assessment, expanding the Order Service to handle resilient pricing integrations according to `CHANGE_REQUEST.md`.
